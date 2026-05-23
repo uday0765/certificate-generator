@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Result Generator</title>
+
+  <style>
+    * {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    form {
+      margin-bottom: 30px;
+    }
+
+    input {
+      margin-bottom: 10px;
+      padding: 5px;
+      width: 250px;
+    }
+
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 500px;
+      background-color: rgb(236, 233, 150);
+    }
+
+    td,
+    th {
+      padding: 10px;
+      text-align: center;
+    }
+
+    #table {
+    margin-left:280px ;
+    margin-top: 60px;
+    }
+    h2,h4{
+      text-align: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <section>
+
+    <form id="form">
+
+      <label>Full Name</label><br>
+      <input type="text" placeholder="Enter Full Name" id="name">
+      <br>
+
+      <label>Semester</label><br>
+      <input type="number" placeholder="Enter Semester" id="semester">
+      <br>
+
+      <label>Seat Number</label><br>
+      <input type="text" placeholder="Enter Seat Number" id="seatnumber">
+      <br>
+
+      <h3>Enter Marks</h3>
+
+      <label>English</label><br>
+      <input type="number" id="english">
+      <br>
+
+      <label>Quantitative Aptitude</label><br>
+      <input type="number" id="quants">
+      <br>
+
+      <label>Logical Reasoning</label><br>
+      <input type="number" id="logicalreasoning">
+      <br><br>
+
+      <button type="button" id="button" disabled>
+        Submit Details
+      </button>
+
+    </form>
+
+  </section>
+
+  <hr>
+
+  <section id="section">
+
+    <h2>Rajkot University Of Gujarat</h2>
+    <h4>Certificate</h4>
+
+    <table border="1" cellspacing="0" cellpadding="10" id="table">
+
+    </table>
+
+    <br>
+
+    <p>
+      if per >= 90 : Grade = A+ <br>
+      if per >= 80 : Grade = A <br>
+      if per >= 70 : Grade = B+ <br>
+      if per >= 60 : Grade = B <br>
+      if per >= 40 : Grade = C <br>
+      else : Grade = F
+    </p>
+
+    <h5>
+      Dean Of Rajkot University <br>
+      Patel Uday
+    </h5>
+
+  </section>
+
+  <script>
+
+    let button = document.getElementById("button");
+
+    let table = document.getElementById("table");
+
+    let inputs = document.querySelectorAll("input");
+
+
+
+
+    function validateForm() {
+
+  
+      let name = document.getElementById("name").value.trim();
+
+      let semester =
+        document.getElementById("semester").value;
+
+      let seat =
+        document.getElementById("seatnumber").value.trim();
+
+      let english =
+        Number(document.getElementById("english").value);
+
+      let quants =
+        Number(document.getElementById("quants").value);
+
+      let lr =
+        Number(document.getElementById("logicalreasoning").value);
+
+
+      let validText = 
+        name !== "" &&
+        semester !== "" &&
+        seat !== "";
+
+      let validMarks =
+        english >= 0 && english <= 100 &&
+        quants >= 0 && quants <= 100 &&
+        lr >= 0 && lr <= 100;
+
+
+      button.disabled = !(validText && validMarks);
+
+    }
+
+ 
+
+    inputs.forEach((input) => {
+
+      input.addEventListener("input", validateForm);
+
+    });
+
+
+
+
+    
+
+    button.addEventListener("click", () => {
+
+
+    
+      let name =
+        document.getElementById("name").value;
+
+      let semester =
+        document.getElementById("semester").value;
+
+      let seat =
+        document.getElementById("seatnumber").value;
+
+      let english =
+        Number(document.getElementById("english").value);
+
+      let quants =
+        Number(document.getElementById("quants").value);
+
+      let lr =
+        Number(document.getElementById("logicalreasoning").value);
+
+
+
+      let total = english + quants + lr;
+
+
+    
+      let per = ((total / 300) * 100).toFixed(2);
+
+
+
+      let result;
+
+      if (per >= 40) {
+        result = "PASS"
+        resultColor="green"
+      }
+      else {
+        result = "FAIL"
+        resultColor="red"
+      }
+
+
+
+   
+      let grade;
+
+      if (per >= 90) {
+        grade = "A+";
+        gradeColor='green'
+      }
+      else if (per >= 80) {
+        grade = "A";
+        gradeColor='green'
+      }
+      else if (per >= 70) {
+        grade = "B+";
+        gradeColor='yellow'
+      }
+      else if (per >= 60) {
+        grade = "B";
+        gradeColor='yellow'
+      }
+      else if (per >= 40) {
+        grade = "C";
+        gradeColor='orange'
+      }
+      else {
+        grade = "F";
+        gradeColor='red'
+      }
+
+
+
+      
+      table.innerHTML = `
+
+        <tr>
+          <td>Name</td>
+          <td>${name}</td>
+        </tr>
+
+        <tr>
+          <td>Semester</td>
+          <td>${semester}</td>
+        </tr>
+
+        <tr>
+          <td>Seat Number</td>
+          <td>${seat}</td>
+        </tr>
+
+        <tr>
+          <th>English</th>
+          <th>Quantitative Aptitude</th>
+          <th>Logical Reasoning</th>
+        </tr>
+
+        <tr>
+          <td>${english}</td>
+          <td>${quants}</td>
+          <td>${lr}</td>
+        </tr>
+
+        <tr>
+          <td>Total</td>
+          <td colspan="2">${total}</td>
+        </tr>
+
+        <tr>
+          <td>Percentage</td>
+          <td colspan="2">${per}%</td>
+        </tr>
+
+        <tr>
+          <td>Result</td>
+          <td colspan="2"  style="${(result=="PASS") ? 'color:Green; font-weight:bold;' : 'color:Red; font-weight:bold;' }">${result}</td>
+        </tr>
+
+        <tr>
+          <td>Grade</td>
+          <td colspan="2">${grade}</td>
+        </tr>
+
+      `;
+      form.reset()
+
+    });
+
+  </script>
+
+</body>
+
+</html>
